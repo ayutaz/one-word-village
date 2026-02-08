@@ -1,7 +1,7 @@
-# ひとこと村 企画書 (Godot 4.6 / Desktop)
+# ひとこと村 企画書 (Godot 4.6 / Windows / 2D)
 
 - 作成日: 2026-02-08
-- 対象エンジン: Godot 4.6 (Desktop: Windows / macOS / Linux)
+- 対象エンジン: Godot 4.6 (Windows)
 - 参照: `C:\Users\yuta\Desktop\godot46_research_summary.md`
 
 ## 1. 企画概要
@@ -82,8 +82,9 @@
 
 ### 6.1 採用技術
 - 言語: GDScript 2.0
+- 表現: 2D専用 (`Node2D`, `Control`, `CanvasLayer`, `Camera2D`)
 - UI: `Control` + `PanelContainer` + `RichTextLabel` + `Button`
-- 音声: `AudioStreamPlayer` / `AudioStreamPlayer2D`
+- 音声: `AudioStreamPlayer2D` (UI通知用途のみ `AudioStreamPlayer` を許容)
 - データ読込: `FileAccess` + `JSON`
 - 非同期外部連携(任意): `HTTPRequest` (ローカル推論API連携用)
 
@@ -103,7 +104,8 @@
 ### 6.4 実装上の注意
 - 初期はオフライン固定データで成立させる (外部AI依存を後ろ倒し)
 - 既存Unity資産は直接流用せず、仕様単位で再実装する
-- Desktop前提で進める (コンソール展開は対象外)
+- Windows前提で進める (コンソール展開は対象外)
+- 3Dノード/3D物理は使用しない (完全2Dで実装)
 
 ## 7. 画面仕様 (MVP)
 

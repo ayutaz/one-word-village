@@ -1,7 +1,7 @@
 # ひとこと村 技術調査レポート (Godot 4.6)
 
 - 調査日: 2026-02-08
-- 対象: `one-word-village` (Desktop向けGodot 4.6)
+- 対象: `one-word-village` (Windows向けGodot 4.6)
 - 関連資料: `docs/hitokoto_village_godot46_plan.md`, `docs/hitokoto_village_godot46_spec.md`
 
 ## 1. 調査目的
@@ -19,20 +19,21 @@
 
 解釈:
 - Godot 4.6前提の新規プロジェクト設定
-- 3D物理はJolt構成だが、MVPは会話中心のため2D主体で問題ない
+- `project.godot` に3D物理設定はあるが、本仕様では3D機能は使用しない
+- 実装は `Node2D` + `Control` の完全2D構成で進める
 
 ## 3. 調査結果サマリ
 
 | 観点 | 調査結果 | 実装方針 |
 |---|---|---|
-| バージョン運用 | Godotは最新安定版利用が推奨。4.5は2026-01-31公開済み。4.5系サポート終了は2027-01-31。 | 4.6で着手しつつ、4.6 RC/安定化状況に応じて4.5バックポート可能な設計にする。 |
+| バージョン運用 | 開発バージョンはGodot 4.6を固定採用する。 | 4.6前提で実装し、4.5へのバックポートは行わない。 |
 | グローバル状態 | Autoloadで常駐ノード/グローバルアクセスが可能。 | `game_state.gd` をAutoload化し、日数・パラメータを一元管理。 |
 | ファイル保存 | `res://` はエクスポート後に読み取り専用、`user://` は書き込み可能。 | 会話データは `res://`、セーブは `user://save_01.json` を固定。 |
 | HTTP連携 | `HTTPRequest` 1ノードで同時複数リクエストは不可。 | 将来のLLM連携は「逐次送信」か「ノードプール」で設計。MVPは外部APIなし。 |
 | 音声終了検知 | `AudioStreamPlayer.finished` は再生完了時に発火 (ループ時は発火しない)。 | 会話進行の次ターン遷移に `finished` を利用。ループ音声は会話用途で禁止。 |
 | Windows書き出し | 配布用実行ファイルはコード署名が推奨。PCK埋め込みは更新・配布面で不利。 | MVPは `exe + pck` 分離出力。配布段階で署名検討。 |
 | C#対応範囲 | Godot 4系のC#はWeb出力未対応。 | MVP言語はGDScript固定。 |
-| 物理エンジン | Joltは4.4以降でデフォルト採用。Bullet後継。 | 本作は物理依存が低いためデフォルト維持、独自チューニングは不要。 |
+| 2D固定方針 | 本作の要件は2D UI/2D演出のみで完結可能。 | 3Dノード/3D物理は利用しない。 |
 
 ## 4. 詳細調査と設計判断
 
@@ -40,15 +41,15 @@
 
 判断:
 - 開発主軸はGodot 4.6
-- ただしMVP完了優先のため、4.5互換を壊す機能採用は避ける
+- 4.5互換は考慮せず、4.6前提で実装する
 
 理由:
-- 公式リリースポリシー上、最新安定版利用が推奨される
-- 4.5の公開日・サポート終了日が明確で、保守計画を立てやすい
+- バージョン条件を固定する方が仕様判断と検証が単純になる
+- 追加互換要件を持たないことでMVP開発速度を優先できる
 
 実務ルール:
-- 4.6固有API導入時は代替手段をコメントで明記
-- CI/手元確認で4.5起動確認を週1回実施 (任意)
+- 実行環境はGodot 4.6で統一する
+- エンジン更新は4.6系パッチ内でのみ検討する
 
 ### 4.2 状態管理 (Autoload)
 
@@ -119,6 +120,19 @@
 - 開発ビルドと配布ビルドで設定を分離
 - 配布前にDefender/SmartScreenの実機確認を行う
 
+### 4.7 2D固定方針
+
+判断:
+- 画面・演出・進行ロジックを2Dのみで構築する
+
+理由:
+- 本作のコアループは会話UI中心であり、3D空間表現を必要としない
+- スコープを絞ることで実装・検証コストを抑えられる
+
+実務ルール:
+- `Node3D` / `Camera3D` / `PhysicsBody3D` を使用しない
+- `Node2D` / `Control` / `CanvasLayer` を標準構成とする
+
 ## 5. 技術リスクと対策
 
 | リスク | 影響 | 対策 |
@@ -127,7 +141,7 @@
 | 音声ファイル欠損 | 演出欠落/進行停止 | 音声ロード失敗時はテキストのみ継続 |
 | 保存データ破損 | 進行復元不可 | `version` と必須キー検証、破損時の新規開始導線 |
 | 将来のAPI遅延 | 体験悪化 | MVPで外部依存除外、拡張時にキュー・タイムアウト導入 |
-| 4.6差分の将来変動 | 動作差異 | 4.5互換配慮、依存APIを局所化 |
+| 4.6系アップデート差分 | 動作差異 | 利用バージョンを固定し、更新時に回帰確認を実施 |
 
 ## 6. 実装前スパイク (推奨)
 
@@ -157,5 +171,3 @@
 - AudioStreamPlayer class: https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html
 - Exporting for Windows: https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_windows.html
 - C# platform support: https://docs.godotengine.org/en/stable/tutorials/scripting/c_sharp/c_sharp_platforms.html
-- Jolt Physics introduction: https://docs.godotengine.org/en/stable/tutorials/physics/using_jolt_physics.html
-
