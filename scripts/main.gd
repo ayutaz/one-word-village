@@ -5,6 +5,7 @@ const NPC_IDS: Array[String] = ["baker", "guard", "florist"]
 const DialogueRepositoryScript := preload("res://scripts/dialogue_repository.gd")
 const DialogueControllerScript := preload("res://scripts/dialogue_controller.gd")
 const AudioControllerScript := preload("res://scripts/audio_controller.gd")
+const DebugOverlayScript := preload("res://scripts/debug_overlay.gd")
 const GameLog := preload("res://scripts/game_logger.gd")
 
 var repository: DialogueRepository = DialogueRepositoryScript.new()
@@ -17,7 +18,7 @@ var _awaiting_day_result: bool = false
 @onready var conversation_panel: ConversationPanel = $Screens/ConversationPanel
 @onready var day_result_screen: DayResultScreen = $Screens/DayResultScreen
 @onready var result_screen: ResultScreen = $Screens/ResultScreen
-@onready var debug_overlay: Node = $DebugOverlay
+@onready var debug_overlay: DebugOverlayScript = $DebugOverlay
 
 
 func _ready() -> void:
@@ -44,7 +45,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key_event: InputEventKey = event
 		if key_event.keycode == KEY_F3:
-			debug_overlay.call("toggle_visibility")
+			debug_overlay.toggle_visibility()
 
 
 func _game_state() -> GameStateModel:
@@ -115,7 +116,7 @@ func _refresh_debug_overlay() -> void:
 	var state: GameStateModel = _game_state()
 	if state == null:
 		return
-	debug_overlay.call("set_snapshot", state.get_debug_snapshot())
+	debug_overlay.set_snapshot(state.get_debug_snapshot())
 
 
 func _show_screen(screen_name: String) -> void:

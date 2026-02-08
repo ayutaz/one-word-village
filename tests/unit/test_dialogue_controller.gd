@@ -19,6 +19,16 @@ func _new_context() -> Dictionary:
 	return {"state": game_state, "repository": repository, "controller": controller}
 
 
+func _cleanup_context(context: Dictionary) -> void:
+	var controller: Node = context.get("controller", null)
+	if controller != null:
+		controller.free()
+
+	var game_state: Node = context.get("state", null)
+	if game_state != null:
+		game_state.free()
+
+
 func test_ut_008_conversation_advances_three_turns() -> void:
 	var context: Dictionary = _new_context()
 	var state: Node = context["state"]
@@ -31,6 +41,7 @@ func test_ut_008_conversation_advances_three_turns() -> void:
 
 	assert_eq(1, state.talks_today, "UT-008 should complete one talk after 3 turns.")
 	assert_true(state.relation["baker"] > 0, "UT-008 should apply relation effects.")
+	_cleanup_context(context)
 
 
 func test_ut_009_uses_fallback_when_candidates_missing() -> void:
@@ -42,3 +53,4 @@ func test_ut_009_uses_fallback_when_candidates_missing() -> void:
 	controller.call("begin_conversation", "unknown_npc")
 
 	assert_eq(1, payloads.size(), "UT-009 should emit fallback signal once.")
+	_cleanup_context(context)

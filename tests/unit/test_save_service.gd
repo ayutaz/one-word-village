@@ -34,6 +34,7 @@ func test_ut_010_save_and_load_snapshot() -> void:
 	assert_true(bool(loaded.get("ok", false)), "UT-010 should load snapshot.")
 	assert_eq(3, int(loaded.get("data", {}).get("day", -1)), "UT-010 day should be restored.")
 	assert_true(service.delete_snapshot(slot), "UT-010 cleanup should succeed.")
+	service.free()
 
 
 func test_ut_011_returns_error_for_corrupted_json() -> void:
@@ -44,6 +45,7 @@ func test_ut_011_returns_error_for_corrupted_json() -> void:
 	var loaded: Dictionary = service.load_snapshot(slot)
 	assert_false(bool(loaded.get("ok", true)), "UT-011 should fail for corrupted json.")
 	assert_true(service.delete_snapshot(slot), "UT-011 cleanup should succeed.")
+	service.free()
 
 
 func test_ut_012_returns_error_for_version_mismatch() -> void:
@@ -60,3 +62,4 @@ func test_ut_012_returns_error_for_version_mismatch() -> void:
 		"UT-012 reason should explain version mismatch."
 	)
 	assert_true(service.delete_snapshot(slot), "UT-012 cleanup should succeed.")
+	service.free()

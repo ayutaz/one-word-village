@@ -320,7 +320,7 @@
 |---|---|---|---|
 | 機能 | FR-001〜FR-010 | 実装済み | 主要MVP機能は動作確認済み |
 | 非機能 | NFR-006, NFR-007, NFR-009, NFR-010, NFR-011 | 実装済み | Unit/Integration/Acceptance + format/lint + pre-commit/CI/JSON検証 |
-| 非機能 | NFR-008 | 進行中 | 主要層は型注釈化済み、`Main` の一部動的呼び出しを段階的に整理中 |
+| 非機能 | NFR-008 | 実装済み | `scripts/` 内の動的 `call` を解消し、型付き呼び出しへ統一 |
 | テスト | UT-001〜UT-013 | 実装済み | `tests/unit` で13件通過 |
 | テスト | IT-001〜IT-005 | 実装済み | `tests/integration` で5件通過 |
 | 受け入れ | 9.1, 9.2 | 実装済み | `tests/acceptance` で7件自動実行 |

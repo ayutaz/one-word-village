@@ -133,5 +133,6 @@
 
 - `pwsh -File tools/quality.ps1 -Task check`: 通過
 - `pwsh -File tools/run_tests.ps1`: `26/26 pass`
+- `godot_console --headless --verbose --path . -s tests/run_tests.gd --quit-after 240`: リーク警告なし
 - `pwsh -File tools/export_windows.ps1`: 成功 (`build/windows/OneWordVillage.exe`)
-- 残課題: 型厳格化再設計 (Q-007)
+- 残課題: 次フェーズ機能 (`T-018`〜`T-020`)

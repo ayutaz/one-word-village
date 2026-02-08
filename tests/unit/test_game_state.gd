@@ -10,6 +10,11 @@ func _new_state() -> Node:
 	return state
 
 
+func _free_state(state: Node) -> void:
+	if state != null:
+		state.free()
+
+
 func test_ut_001_apply_turn_effects_adds_values() -> void:
 	var state: Node = _new_state()
 	state.apply_turn_effects(
@@ -20,6 +25,7 @@ func test_ut_001_apply_turn_effects_adds_values() -> void:
 	assert_eq(1, state.mood["baker"], "UT-001 mood should increase.")
 	assert_eq(53, state.village_tone, "UT-001 village_tone should increase.")
 	assert_eq(1, state.rumor["town"], "UT-001 rumor should increase.")
+	_free_state(state)
 
 
 func test_ut_002_clamps_out_of_range_values() -> void:
@@ -48,6 +54,13 @@ func test_ut_002_clamps_out_of_range_values() -> void:
 	rumor_state.apply_turn_effects("guard", {"rumor_market": -999})
 	assert_eq(0, rumor_state.rumor["market"], "UT-002 rumor should be clamped.")
 
+	_free_state(rel_max_state)
+	_free_state(rel_min_state)
+	_free_state(mood_state)
+	_free_state(tone_max_state)
+	_free_state(tone_min_state)
+	_free_state(rumor_state)
+
 
 func test_ut_003_advances_day_after_talk_limit() -> void:
 	var state: Node = _new_state()
@@ -57,6 +70,7 @@ func test_ut_003_advances_day_after_talk_limit() -> void:
 
 	assert_eq(2, state.day, "UT-003 day should move to next day.")
 	assert_eq(0, state.talks_today, "UT-003 talks_today should reset.")
+	_free_state(state)
 
 
 func test_ut_004_clears_when_tone_reaches_threshold() -> void:
@@ -66,6 +80,7 @@ func test_ut_004_clears_when_tone_reaches_threshold() -> void:
 
 	assert_eq("cleared", state.get_result(), "UT-004 result should be cleared.")
 	assert_true(state.is_ended(), "UT-004 game should be ended.")
+	_free_state(state)
 
 
 func test_ut_005_fails_when_day_limit_reached_without_clear() -> void:
@@ -76,6 +91,7 @@ func test_ut_005_fails_when_day_limit_reached_without_clear() -> void:
 
 	assert_eq("failed", state.get_result(), "UT-005 result should be failed.")
 	assert_true(state.is_ended(), "UT-005 game should be ended.")
+	_free_state(state)
 
 
 func test_ut_014_loads_balance_parameters() -> void:
@@ -89,3 +105,4 @@ func test_ut_014_loads_balance_parameters() -> void:
 		int(state.get_clear_tone_threshold()),
 		"UT-014 clear_tone_threshold should come from balance.json."
 	)
+	_free_state(state)
