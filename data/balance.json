@@ -1,0 +1,40 @@
+{
+  "start_day": 1,
+  "start_village_tone": 50,
+  "max_days": 7,
+  "talks_per_day": 3,
+  "mood_decay_per_day": 1,
+  "relation_min": -100,
+  "relation_max": 100,
+  "rumor_min": 0,
+  "rumor_max": 100,
+  "tone_min": 0,
+  "tone_max": 100,
+  "clear_tone_threshold": 70,
+  "clear_relation_threshold": 80,
+  "choice_set": [
+    {
+      "id": "greet_soft",
+      "text": "やさしく挨拶する",
+      "effects": {
+        "relation": 1,
+        "mood": 1
+      }
+    },
+    {
+      "id": "ask_news",
+      "text": "近況を聞く",
+      "effects": {
+        "rumor_town": 1
+      }
+    },
+    {
+      "id": "compliment",
+      "text": "褒める",
+      "effects": {
+        "relation": 2,
+        "village_tone": 1
+      }
+    }
+  ]
+}

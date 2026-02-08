@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/Title.tscn" id="2"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ConversationPanel.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/DayResult.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/Result.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/DebugOverlay.tscn" id="7"]
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -67,3 +68,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="DebugOverlay" parent="." instance=ExtResource("7")]
+layout_mode = 1

@@ -1,0 +1,44 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/debug_overlay.gd" id="1"]
+
+[node name="DebugOverlay" type="Control"]
+layout_mode = 1
+anchors_preset = 1
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 132.0
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+
+[node name="SummaryLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Debug Summary"
+
+[node name="RelationLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Relation: -"
+
+[node name="MoodLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Mood: -"

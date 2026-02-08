@@ -2,6 +2,7 @@ class_name DialogueRepository
 extends RefCounted
 
 const REQUIRED_KEYS: Array[String] = ["id", "npc_id", "turns"]
+const GameLog := preload("res://scripts/game_logger.gd")
 
 var dialogues: Array[Dictionary] = []
 var fallback_dialogue: Dictionary = {
@@ -27,7 +28,7 @@ func load_from_directory(directory_path: String = "res://data/dialogues") -> voi
 
 	var dir: DirAccess = DirAccess.open(directory_path)
 	if dir == null:
-		push_warning("Dialogue directory not found: %s" % directory_path)
+		GameLog.warn(GameLog.CAT_DIALOGUE, "Dialogue directory not found: %s" % directory_path)
 		return
 
 	dir.list_dir_begin()
@@ -45,33 +46,38 @@ func load_from_directory(directory_path: String = "res://data/dialogues") -> voi
 			continue
 		dialogues.append(dialogue)
 	dir.list_dir_end()
+	GameLog.info(
+		GameLog.CAT_DIALOGUE, "loaded dialogues=%d from %s" % [dialogues.size(), directory_path]
+	)
 
 
 func _read_dialogue_file(file_path: String) -> Dictionary:
 	if not FileAccess.file_exists(file_path):
-		push_warning("Dialogue file does not exist: %s" % file_path)
+		GameLog.warn(GameLog.CAT_DIALOGUE, "Dialogue file does not exist: %s" % file_path)
 		return {}
 
 	var file: FileAccess = FileAccess.open(file_path, FileAccess.READ)
 	if file == null:
-		push_warning("Dialogue file open failed: %s" % file_path)
+		GameLog.warn(GameLog.CAT_DIALOGUE, "Dialogue file open failed: %s" % file_path)
 		return {}
 
 	var text: String = file.get_as_text()
 	var json: JSON = JSON.new()
 	var parse_result: int = json.parse(text)
 	if parse_result != OK:
-		push_warning("Dialogue JSON parse failed: %s" % file_path)
+		GameLog.warn(GameLog.CAT_DIALOGUE, "Dialogue JSON parse failed: %s" % file_path)
 		return {}
 
 	var data: Variant = json.get_data()
 	if typeof(data) != TYPE_DICTIONARY:
-		push_warning("Dialogue JSON root must be a dictionary: %s" % file_path)
+		GameLog.warn(
+			GameLog.CAT_DIALOGUE, "Dialogue JSON root must be a dictionary: %s" % file_path
+		)
 		return {}
 
 	var dialogue: Dictionary = data
 	if not _is_valid_dialogue(dialogue):
-		push_warning("Dialogue JSON validation failed: %s" % file_path)
+		GameLog.warn(GameLog.CAT_DIALOGUE, "Dialogue JSON validation failed: %s" % file_path)
 		return {}
 
 	return dialogue
@@ -113,6 +119,10 @@ func find_dialogues(
 func get_dialogue(npc_id: String, location: String = "", topic: String = "") -> Dictionary:
 	var candidates: Array[Dictionary] = find_dialogues(npc_id, location, topic)
 	if candidates.is_empty():
+		GameLog.warn(
+			GameLog.CAT_DIALOGUE,
+			"fallback dialogue used npc_id=%s location=%s topic=%s" % [npc_id, location, topic]
+		)
 		return fallback_dialogue.duplicate(true)
 
 	return candidates[0].duplicate(true)

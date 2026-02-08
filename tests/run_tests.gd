@@ -6,6 +6,7 @@ const TEST_SCRIPT_PATHS: Array[String] = [
 	"res://tests/unit/test_dialogue_controller.gd",
 	"res://tests/unit/test_save_service.gd",
 	"res://tests/integration/test_main_flow.gd",
+	"res://tests/acceptance/test_acceptance_flow.gd",
 ]
 
 

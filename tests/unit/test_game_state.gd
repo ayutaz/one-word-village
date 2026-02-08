@@ -76,3 +76,16 @@ func test_ut_005_fails_when_day_limit_reached_without_clear() -> void:
 
 	assert_eq("failed", state.get_result(), "UT-005 result should be failed.")
 	assert_true(state.is_ended(), "UT-005 game should be ended.")
+
+
+func test_ut_014_loads_balance_parameters() -> void:
+	var state: Node = _new_state()
+	assert_eq(
+		3, int(state.get_talks_per_day()), "UT-014 talks_per_day should come from balance.json."
+	)
+	assert_eq(7, int(state.get_max_days()), "UT-014 max_days should come from balance.json.")
+	assert_eq(
+		70,
+		int(state.get_clear_tone_threshold()),
+		"UT-014 clear_tone_threshold should come from balance.json."
+	)
