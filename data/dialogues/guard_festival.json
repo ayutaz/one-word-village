@@ -1,0 +1,43 @@
+{
+  "id": "dlg_guard_festival_001",
+  "npc_id": "guard",
+  "location": "gate",
+  "topic": "festival",
+  "turns": [
+    {
+      "player_line_id": "greet_soft",
+      "player_text": "見回りおつかれさま。",
+      "npc_text": "ありがとう。今日は人の出入りが多い。",
+      "audio": "",
+      "effects": {
+        "relation": 1,
+        "mood": 0,
+        "village_tone": 0,
+        "rumor_festival": 1
+      }
+    },
+    {
+      "player_line_id": "ask_news",
+      "player_text": "何か変わったことは？",
+      "npc_text": "市場の噂が広がっているらしい。",
+      "audio": "",
+      "effects": {
+        "relation": 1,
+        "mood": 1,
+        "village_tone": 1,
+        "rumor_market": 2
+      }
+    },
+    {
+      "player_line_id": "compliment",
+      "player_text": "頼りになるね。",
+      "npc_text": "そう言ってもらえると励みになる。",
+      "audio": "",
+      "effects": {
+        "relation": 2,
+        "mood": 1,
+        "village_tone": 1
+      }
+    }
+  ]
+}

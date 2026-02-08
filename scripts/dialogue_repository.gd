@@ -1,0 +1,118 @@
+class_name DialogueRepository
+extends RefCounted
+
+const REQUIRED_KEYS: Array[String] = ["id", "npc_id", "turns"]
+
+var dialogues: Array[Dictionary] = []
+var fallback_dialogue: Dictionary = {
+	"id": "fallback_default",
+	"npc_id": "fallback",
+	"location": "square",
+	"topic": "general",
+	"turns":
+	[
+		{
+			"player_line_id": "fallback",
+			"player_text": "こんにちは。",
+			"npc_text": "今日はいい日だね。",
+			"audio": "",
+			"effects": {"relation": 0, "mood": 0, "village_tone": 0}
+		}
+	]
+}
+
+
+func load_from_directory(directory_path: String = "res://data/dialogues") -> void:
+	dialogues.clear()
+
+	var dir: DirAccess = DirAccess.open(directory_path)
+	if dir == null:
+		push_warning("Dialogue directory not found: %s" % directory_path)
+		return
+
+	dir.list_dir_begin()
+	while true:
+		var filename: String = dir.get_next()
+		if filename == "":
+			break
+		if dir.current_is_dir():
+			continue
+		if not filename.ends_with(".json"):
+			continue
+
+		var dialogue: Dictionary = _read_dialogue_file(directory_path.path_join(filename))
+		if dialogue.is_empty():
+			continue
+		dialogues.append(dialogue)
+	dir.list_dir_end()
+
+
+func _read_dialogue_file(file_path: String) -> Dictionary:
+	if not FileAccess.file_exists(file_path):
+		push_warning("Dialogue file does not exist: %s" % file_path)
+		return {}
+
+	var file: FileAccess = FileAccess.open(file_path, FileAccess.READ)
+	if file == null:
+		push_warning("Dialogue file open failed: %s" % file_path)
+		return {}
+
+	var text: String = file.get_as_text()
+	var json: JSON = JSON.new()
+	var parse_result: int = json.parse(text)
+	if parse_result != OK:
+		push_warning("Dialogue JSON parse failed: %s" % file_path)
+		return {}
+
+	var data: Variant = json.get_data()
+	if typeof(data) != TYPE_DICTIONARY:
+		push_warning("Dialogue JSON root must be a dictionary: %s" % file_path)
+		return {}
+
+	var dialogue: Dictionary = data
+	if not _is_valid_dialogue(dialogue):
+		push_warning("Dialogue JSON validation failed: %s" % file_path)
+		return {}
+
+	return dialogue
+
+
+func _is_valid_dialogue(dialogue: Dictionary) -> bool:
+	for key: String in REQUIRED_KEYS:
+		if not dialogue.has(key):
+			return false
+
+	var turns: Variant = dialogue.get("turns", [])
+	if typeof(turns) != TYPE_ARRAY:
+		return false
+
+	var turn_list: Array = turns
+	if turn_list.is_empty():
+		return false
+
+	return true
+
+
+func find_dialogues(
+	npc_id: String = "", location: String = "", topic: String = ""
+) -> Array[Dictionary]:
+	var results: Array[Dictionary] = []
+
+	for dialogue: Dictionary in dialogues:
+		if npc_id != "" and String(dialogue.get("npc_id", "")) != npc_id:
+			continue
+		if location != "" and String(dialogue.get("location", "")) != location:
+			continue
+		if topic != "" and String(dialogue.get("topic", "")) != topic:
+			continue
+		results.append(dialogue)
+
+	return results
+
+
+func get_dialogue(npc_id: String, location: String = "", topic: String = "") -> Dictionary:
+	var candidates: Array[Dictionary] = find_dialogues(npc_id, location, topic)
+	if candidates.is_empty():
+		return fallback_dialogue.duplicate(true)
+
+	return candidates[0].duplicate(true)

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "baker",
+    "name": "パン屋",
+    "location": "square"
+  },
+  {
+    "id": "guard",
+    "name": "衛兵",
+    "location": "gate"
+  },
+  {
+    "id": "florist",
+    "name": "花屋",
+    "location": "garden"
+  }
+]

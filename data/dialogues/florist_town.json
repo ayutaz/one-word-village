@@ -1,0 +1,42 @@
+{
+  "id": "dlg_florist_town_001",
+  "npc_id": "florist",
+  "location": "garden",
+  "topic": "town",
+  "turns": [
+    {
+      "player_line_id": "greet_soft",
+      "player_text": "花がきれいだね。",
+      "npc_text": "ありがとう。季節の花が増えてきたよ。",
+      "audio": "",
+      "effects": {
+        "relation": 1,
+        "mood": 1,
+        "village_tone": 1,
+        "rumor_town": 1
+      }
+    },
+    {
+      "player_line_id": "ask_news",
+      "player_text": "みんな元気？",
+      "npc_text": "最近はよく会話が増えてきた気がする。",
+      "audio": "",
+      "effects": {
+        "relation": 1,
+        "mood": 1,
+        "village_tone": 1
+      }
+    },
+    {
+      "player_line_id": "compliment",
+      "player_text": "この村、好きだな。",
+      "npc_text": "私も。もっと明るくしていきたいね。",
+      "audio": "",
+      "effects": {
+        "relation": 2,
+        "mood": 2,
+        "village_tone": 2
+      }
+    }
+  ]
+}

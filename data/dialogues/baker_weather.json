@@ -1,0 +1,43 @@
+{
+  "id": "dlg_baker_weather_001",
+  "npc_id": "baker",
+  "location": "square",
+  "topic": "weather",
+  "turns": [
+    {
+      "player_line_id": "greet_soft",
+      "player_text": "こんにちは。",
+      "npc_text": "今日は風が気持ちいいね。",
+      "audio": "",
+      "effects": {
+        "relation": 1,
+        "mood": 1,
+        "village_tone": 1,
+        "rumor_weather": 1
+      }
+    },
+    {
+      "player_line_id": "ask_news",
+      "player_text": "最近どう？",
+      "npc_text": "祭り向けのパンを考えているんだ。",
+      "audio": "",
+      "effects": {
+        "relation": 1,
+        "mood": 1,
+        "village_tone": 1,
+        "rumor_festival": 1
+      }
+    },
+    {
+      "player_line_id": "compliment",
+      "player_text": "その話いいね。",
+      "npc_text": "ありがとう。村が元気になるといいな。",
+      "audio": "",
+      "effects": {
+        "relation": 2,
+        "mood": 1,
+        "village_tone": 2
+      }
+    }
+  ]
+}

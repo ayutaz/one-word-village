@@ -13,6 +13,12 @@ config_version=5
 config/name="OneWordVillage"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
+run/main_scene="res://scenes/Main.tscn"
+
+[autoload]
+
+GameState="*res://scripts/game_state.gd"
+SaveService="*res://scripts/save_service.gd"
 
 [physics]
 
