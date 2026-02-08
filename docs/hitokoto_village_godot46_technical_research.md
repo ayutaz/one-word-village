@@ -171,7 +171,7 @@
 | `res://` / `user://` 分離 | 反映済み | 会話データは `res://`, セーブは `user://` |
 | 音声フォールバック | 反映済み | 欠損時でも会話進行を継続 |
 | ヘッドレステスト | 反映済み | Unit/Integration をCLI実行 |
-| Windows export (`exe+pck`) | 未反映 | T-013として残件 |
+| Windows export (`exe+pck`) | 反映済み | `export_presets.cfg` + `tools/export_windows.ps1` で確認済み |
 | HTTP連携設計 | 未着手 | 次フェーズ (T-018) |
 
 ## 9. 参照ソース (一次情報)

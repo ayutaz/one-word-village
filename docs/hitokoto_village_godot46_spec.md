@@ -1,6 +1,6 @@
 # ひとこと村 仕様書 (Godot 4.6 / Windows / 2D)
 
-- 版数: v0.2
+- 版数: v0.3
 - 作成日: 2026-02-08
 - 最終更新日: 2026-02-08
 - 対象エンジン: Godot 4.6
@@ -217,7 +217,7 @@
 
 ### 7.3 シグナル設計
 
-- `npc_selected(npc_id: String)`
+- `npc_selected(npc_id: String, location: String, topic: String)`
 - `choice_selected(choice_id: String)`
 - `conversation_finished(npc_id: String)`
 - `day_finished(day: int)`
@@ -310,12 +310,11 @@
 
 | 区分 | ID | 状態 | メモ |
 |---|---|---|---|
-| 機能 | FR-001〜FR-008, FR-010 | 実装済み | 主要MVP機能は動作確認済み |
-| 機能 | FR-009 | 未実装 | UI上の場所/話題フィルタは次段で対応 |
+| 機能 | FR-001〜FR-010 | 実装済み | 主要MVP機能は動作確認済み |
 | 非機能 | NFR-006, NFR-007 | 実装済み | Unit通過 + format/lint通過 |
-| 非機能 | NFR-009, NFR-010, NFR-011 | 未実装 | pre-commit/CI/JSON専用検証が残件 |
-| テスト | UT-001〜UT-012 | 実装済み | `tests/unit` で16件中12件 |
-| テスト | IT-001〜IT-004 | 実装済み | `tests/integration` で4件 |
+| 非機能 | NFR-009, NFR-010, NFR-011 | 実装済み | pre-commit/CI/JSON専用検証を実装済み |
+| テスト | UT-001〜UT-012 | 実装済み | `tests/unit` で13件通過 |
+| テスト | IT-001〜IT-004 | 実装済み | `tests/integration` で5件通過 |
 | 受け入れ | 9.1, 9.2 | 進行中 | 仕様ベースの手動確認を残す |
 
 ## 11. 変更管理
