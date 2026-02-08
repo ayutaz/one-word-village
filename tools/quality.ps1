@@ -5,17 +5,18 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$GdToolkitSpec = "gdtoolkit==4.5.0"
 
 function Invoke-GdFormat {
-    uvx --from gdtoolkit gdformat .
+    uvx --from $GdToolkitSpec gdformat .
 }
 
 function Invoke-GdFormatCheck {
-    uvx --from gdtoolkit gdformat -c .
+    uvx --from $GdToolkitSpec gdformat -c .
 }
 
 function Invoke-GdLint {
-    uvx --from gdtoolkit gdlint .
+    uvx --from $GdToolkitSpec gdlint .
 }
 
 switch ($Task) {
