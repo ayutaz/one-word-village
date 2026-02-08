@@ -41,7 +41,7 @@
 | 項目 | 状態 | 補足 |
 |---|---|---|
 | `gdformat` / `gdlint` | 導入済み | `tools/quality.ps1` で実行 |
-| Unitテスト | 導入済み | `UT-001`〜`UT-012` + 拡張UTを実装済み |
+| Unitテスト | 導入済み | `UT-001`〜`UT-013` を実装済み |
 | Integrationテスト | 導入済み | `IT-001`〜`IT-004` + 拡張ITを実装済み |
 | テストレポート運用 | 導入済み | `docs/test_reports/2026-02-08_*.md` を記録 |
 | pre-commit | 導入済み | `.githooks/pre-commit` + `tools/pre_commit.ps1` |
@@ -77,10 +77,11 @@
 | UT-010 | `save_service` | 正常保存/復元 | 同一状態を復元できる |
 | UT-011 | `save_service` | 破損JSON | クラッシュせず初期化導線へ移る |
 | UT-012 | `save_service` | `version` 不一致 | 初期化またはマイグレーション処理に入る |
+| UT-013 | `dialogue_repository` | フィルタ候補取得 | 場所/話題の候補を列挙できる |
 
 ### 5.2 最低基準
 
-- `UT-001` 〜 `UT-012` を全て自動実行できる
+- `UT-001` 〜 `UT-013` を全て自動実行できる
 - 失敗時に原因を特定できるメッセージを出力する
 - 主要ロジック (`game_state`, `save_service`) の分岐を網羅する
 
@@ -133,4 +134,4 @@
 - `pwsh -File tools/quality.ps1 -Task check`: 通過
 - `pwsh -File tools/run_tests.ps1`: `18/18 pass`
 - `pwsh -File tools/export_windows.ps1`: 成功 (`build/windows/OneWordVillage.exe`)
-- 残課題: 手動受け入れ確認 (9.1/9.2)
+- 残課題: 手動受け入れ確認 (9.1/9.2), 型厳格化再設計 (Q-007)

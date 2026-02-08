@@ -10,11 +10,11 @@
 
 - MVP受け入れ基準を満たすWindows向け2D会話ゲームを完成させる
 - 品質ゲート (`format/lint/unit/integration`) を常時通過できる状態を維持する
-- 残タスク (`pre-commit/CI/JSON検証/Windows export`) を優先して閉じる
+- 残タスク (手動受け入れ確認・型厳格化再設計) を優先して閉じる
 
 ## 2. 現在の実装スナップショット (2026-02-08)
 
-- 主要コミット: `a33bc0c`, `eb76ef3`, `f7acaa1`, `f3c11a0`
+- 主要コミット: `0434ae9`, `a5c634a`, `a33bc0c`, `eb76ef3`, `f7acaa1`, `f3c11a0`
 - 実装済み:
   - 2Dシーン: `Main`, `Title`, `Village`, `ConversationPanel`, `DayResult`, `Result`
   - コアスクリプト: `game_state`, `dialogue_repository`, `dialogue_controller`, `audio_controller`, `save_service`
@@ -59,8 +59,8 @@
 | ID | タスク | 状態 | 補足 |
 |---|---|---|---|
 | Q-001 | テスト基盤導入 | 完了 | `tests/run_tests.gd` でヘッドレス実行可能 |
-| Q-002 | Unitテスト実装 (`UT-001`〜`UT-012`) | 完了 | 追加UT含め13件通過 |
-| Q-003 | Integrationテスト実装 (`IT-001`〜`IT-004`) | 完了 | 追加IT含め5件通過 |
+| Q-002 | Unitテスト実装 (`UT-001`〜`UT-013`) | 完了 | 13件通過 |
+| Q-003 | Integrationテスト実装 (`IT-001`〜`IT-005`) | 完了 | 5件通過 |
 | Q-004 | テストレポート運用 | 完了 | `docs/test_reports/2026-02-08_*.md` を追加済み |
 | Q-005 | Formatter導入 (`gdformat`) | 完了 | `tools/quality.ps1` で運用中 |
 | Q-006 | Linter導入 (`gdlint`) | 完了 | `tools/quality.ps1` で運用中 |

@@ -291,11 +291,12 @@
 | UT-010 | `save_service` | 保存/復元 |
 | UT-011 | `save_service` | 破損JSON処理 |
 | UT-012 | `save_service` | `version` 不一致処理 |
+| UT-013 | `dialogue_repository` | フィルタ候補一覧の取得 |
 
 ### 9.4 テスト完了条件
 
 1. 9.1 と 9.2 の全項目を通過する
-2. 9.3 の UT-001 〜 UT-012 を全て通過する
+2. 9.3 の UT-001 〜 UT-013 を全て通過する
 3. テスト結果を `docs/test_reports/` に記録する
 
 ### 9.5 静的品質チェック要件
@@ -313,8 +314,8 @@
 | 機能 | FR-001〜FR-010 | 実装済み | 主要MVP機能は動作確認済み |
 | 非機能 | NFR-006, NFR-007 | 実装済み | Unit通過 + format/lint通過 |
 | 非機能 | NFR-009, NFR-010, NFR-011 | 実装済み | pre-commit/CI/JSON専用検証を実装済み |
-| テスト | UT-001〜UT-012 | 実装済み | `tests/unit` で13件通過 |
-| テスト | IT-001〜IT-004 | 実装済み | `tests/integration` で5件通過 |
+| テスト | UT-001〜UT-013 | 実装済み | `tests/unit` で13件通過 |
+| テスト | IT-001〜IT-005 | 実装済み | `tests/integration` で5件通過 |
 | 受け入れ | 9.1, 9.2 | 進行中 | 仕様ベースの手動確認を残す |
 
 ## 11. 変更管理
