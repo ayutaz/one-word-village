@@ -1,6 +1,7 @@
 # ひとこと村 品質・テスト戦略 (Godot 4.6 / Windows / 2D / GDScript)
 
 - 作成日: 2026-02-08
+- 最終更新日: 2026-02-08
 - 対象仕様: `docs/hitokoto_village_godot46_spec.md`
 - 対象ロードマップ: `docs/hitokoto_village_godot46_roadmap.md`
 
@@ -35,13 +36,25 @@
 - MVPでは上記6項目をすべて導入前提とする
 - どれか1つでも未導入の場合は「品質ゲート未達」と扱う
 
+### 3.1 導入ステータス (2026-02-08)
+
+| 項目 | 状態 | 補足 |
+|---|---|---|
+| `gdformat` / `gdlint` | 導入済み | `tools/quality.ps1` で実行 |
+| Unitテスト | 導入済み | `UT-001`〜`UT-012` 実装済み |
+| Integrationテスト | 導入済み | `IT-001`〜`IT-004` 実装済み |
+| テストレポート運用 | 導入済み | `docs/test_reports/2026-02-08_*.md` を記録 |
+| pre-commit | 未導入 | Q-008で対応 |
+| CI品質ジョブ | 未導入 | Q-009で対応 |
+| JSONバリデーション専用ステップ | 未導入 | Q-010で対応 |
+
 ## 4. 静的品質チェック最低要件
 
 | SQ-ID | チェック | 期待結果 |
 |---|---|---|
 | SQ-001 | `gdformat --check` | 差分なしで通過 |
 | SQ-002 | `gdlint` | 警告/エラーなし |
-| SQ-003 | 型注釈ルール | 主要ロジックが型付き |
+| SQ-003 | 型注釈優先ルール | 主要ロジックで型注釈を優先し、必要箇所のみ動的呼び出しを許容 |
 | SQ-004 | 会話JSONバリデーション | 必須キー欠損を検知し失敗扱い |
 | SQ-005 | pre-commit実行 | format/lint/unit失敗時にコミット中止 |
 | SQ-006 | CI品質ジョブ | format/lint/unit/integration が通過 |
@@ -87,12 +100,11 @@
 
 ## 8. 実行順序 (ローカル/CI共通)
 
-1. `pwsh -File tools/quality.ps1 -Task format-check` (`SQ-001`)
-2. `pwsh -File tools/quality.ps1 -Task lint` (`SQ-002`)
-3. JSON validation (`SQ-004`)
-4. Unit test (`UT-001`〜`UT-012`)
-5. Integration test (`IT-001`〜`IT-004`)
-6. Acceptance test (必要時)
+1. `pwsh -File tools/quality.ps1 -Task check` (`SQ-001`, `SQ-002`)
+2. JSON validation (`SQ-004`)
+3. Unit test (`UT-001`〜`UT-012`)
+4. Integration test (`IT-001`〜`IT-004`)
+5. Acceptance test (必要時)
 
 ## 9. 運用ルール
 
@@ -116,3 +128,9 @@
 | T-010, T-011 | UT-010〜UT-012 |
 | T-003, T-005, T-009 | IT-001〜IT-003 |
 | T-012, T-013 | IT-004 + Acceptance |
+
+## 11. 最新実行結果 (2026-02-08)
+
+- `pwsh -File tools/quality.ps1 -Task check`: 通過
+- `godot_console --headless --path . -s tests/run_tests.gd --quit-after 240`: `16/16 pass`
+- 残課題: pre-commit, CI, JSONバリデーション専用ステップ

@@ -1,6 +1,7 @@
 # ひとこと村 企画書 (Godot 4.6 / Windows / 2D)
 
 - 作成日: 2026-02-08
+- 最終更新日: 2026-02-08
 - 対象エンジン: Godot 4.6 (Windows)
 - 参照: `C:\Users\yuta\Desktop\godot46_research_summary.md`
 

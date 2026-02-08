@@ -1,6 +1,7 @@
 # ひとこと村 技術調査レポート (Godot 4.6)
 
 - 調査日: 2026-02-08
+- 最終更新日: 2026-02-08
 - 対象: `one-word-village` (Windows向けGodot 4.6)
 - 関連資料: `docs/hitokoto_village_godot46_plan.md`, `docs/hitokoto_village_godot46_spec.md`
 
@@ -161,7 +162,19 @@
 - 最大の実装注意点は「ファイルパス運用 (`res://` と `user://`)」「音声終了イベント」「将来HTTP並列制約」
 - 初期はオフライン固定データで完成を優先し、外部AI連携は次フェーズに分離する方が成功率が高い
 
-## 8. 参照ソース (一次情報)
+## 8. 実装反映状況 (2026-02-08)
+
+| 項目 | 状態 | 備考 |
+|---|---|---|
+| 完全2D構成 | 反映済み | 3Dノード/3D物理を未使用で実装 |
+| Autoload状態管理 | 反映済み | `GameState`, `SaveService` をAutoload登録 |
+| `res://` / `user://` 分離 | 反映済み | 会話データは `res://`, セーブは `user://` |
+| 音声フォールバック | 反映済み | 欠損時でも会話進行を継続 |
+| ヘッドレステスト | 反映済み | Unit/Integration をCLI実行 |
+| Windows export (`exe+pck`) | 未反映 | T-013として残件 |
+| HTTP連携設計 | 未着手 | 次フェーズ (T-018) |
+
+## 9. 参照ソース (一次情報)
 
 - Release policy: https://docs.godotengine.org/en/stable/about/release_policy.html
 - Singletons (Autoload): https://docs.godotengine.org/en/stable/tutorials/scripting/singletons_autoload.html

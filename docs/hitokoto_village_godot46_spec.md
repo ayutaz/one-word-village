@@ -1,7 +1,8 @@
 # ひとこと村 仕様書 (Godot 4.6 / Windows / 2D)
 
-- 版数: v0.1
+- 版数: v0.2
 - 作成日: 2026-02-08
+- 最終更新日: 2026-02-08
 - 対象エンジン: Godot 4.6
 - 参照企画書: `docs/hitokoto_village_godot46_plan.md`
 - 参照調査: `C:\Users\yuta\Desktop\godot46_research_summary.md`
@@ -236,7 +237,8 @@
 
 - フォーマッタ (`gdformat`) を導入し、整形結果を常に統一する
 - リンター (`gdlint`) を導入し、警告/エラーを残さない
-- 主要ロジック (`game_state`, `dialogue_repository`, `dialogue_controller`, `save_service`) は型注釈を必須にする
+- 主要ロジック (`game_state`, `dialogue_repository`, `dialogue_controller`, `save_service`) は型注釈を優先する
+- ただしAutoload解決順で不安定化する箇所は、MVPでは動的呼び出し (`call`) を許容する
 - pre-commitで `format/lint/unit` を実行し、失敗時はコミットを中止する
 - CIで `format/lint/unit/integration` を実行し、失敗時はマージ不可とする
 - 会話JSONは検証ステップを必須にし、不正データを早期検知する
@@ -252,7 +254,7 @@
 | NFR-005 | 保存 | 正常終了時にセーブ成功率100% (ローカル環境) |
 | NFR-006 | 品質保証 | 主要ロジックの最低ユニットテスト項目を全通過 |
 | NFR-007 | 静的品質 | `gdformat --check` と `gdlint` を常時通過 |
-| NFR-008 | 型安全性 | 主要ロジックスクリプトを型注釈付きで実装 |
+| NFR-008 | 型安全性 | 主要ロジックスクリプトの型注釈を優先し、必要箇所のみ動的呼び出しを許容 |
 | NFR-009 | 事前検証 | pre-commitで format/lint/unit を実行 |
 | NFR-010 | CIゲート | push/PRで format/lint/unit/integration を実行し通過必須 |
 | NFR-011 | 入力データ品質 | 会話JSONバリデーションを通過したデータのみ採用 |
@@ -300,11 +302,23 @@
 
 1. フォーマットチェック (`gdformat --check`) が通過する
 2. リントチェック (`gdlint`) が通過する
-3. 主要ロジックスクリプトの型注釈ルールに違反しない
+3. 主要ロジックスクリプトの型注釈優先ルールに違反しない
 4. 会話JSONバリデーションが通過する
 5. CI上で 1〜4 を含む品質ゲートが通過する
 
-## 10. 変更管理
+## 10. 実装ステータス (2026-02-08)
+
+| 区分 | ID | 状態 | メモ |
+|---|---|---|---|
+| 機能 | FR-001〜FR-008, FR-010 | 実装済み | 主要MVP機能は動作確認済み |
+| 機能 | FR-009 | 未実装 | UI上の場所/話題フィルタは次段で対応 |
+| 非機能 | NFR-006, NFR-007 | 実装済み | Unit通過 + format/lint通過 |
+| 非機能 | NFR-009, NFR-010, NFR-011 | 未実装 | pre-commit/CI/JSON専用検証が残件 |
+| テスト | UT-001〜UT-012 | 実装済み | `tests/unit` で16件中12件 |
+| テスト | IT-001〜IT-004 | 実装済み | `tests/integration` で4件 |
+| 受け入れ | 9.1, 9.2 | 進行中 | 仕様ベースの手動確認を残す |
+
+## 11. 変更管理
 
 - この仕様書はMVP期間中に更新する
 - 仕様変更時は以下を必須で更新:
