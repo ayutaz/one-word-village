@@ -17,6 +17,7 @@
 - 主要コミット: `0434ae9`, `a5c634a`, `a33bc0c`, `eb76ef3`, `f7acaa1`, `f3c11a0`, `9fb4cf2`, `170c293`, `3017680`
 - 実装済み:
   - 2Dシーン: `Main`, `Title`, `Village`, `ConversationPanel`, `DayResult`, `Result`
+  - 村UI拡張: `RumorMap` で噂強度を可視化
   - 開発支援: `DebugOverlay` (F3トグル)
   - コアスクリプト: `game_state`, `dialogue_repository`, `dialogue_controller`, `audio_controller`, `save_service`
   - 運用補助: `game_logger` (カテゴリ別ログ)
@@ -28,7 +29,7 @@
   - 配布: `export_presets.cfg` + `tools/export_windows.ps1`
 - 実行結果:
   - `pwsh -File tools/quality.ps1 -Task check`: 通過
-  - `pwsh -File tools/run_tests.ps1`: `26/26 pass`
+  - `pwsh -File tools/run_tests.ps1`: `27/27 pass`
   - `pwsh -File tools/export_windows.ps1`: Windowsエクスポート成功
 
 ## 3. タスク進捗一覧
@@ -54,7 +55,7 @@
 | T-016 | ログ整備 (カテゴリ別) | 完了 | `scripts/game_logger.gd` 導入と各層反映 |
 | T-017 | バランス調整パラメータ外部化 | 完了 | `data/balance.json` を `game_state/dialogue_controller` が参照 |
 | T-018 | ローカルLLM API連携 | 将来 | 次フェーズ |
-| T-019 | 噂可視化マップ | 将来 | 次フェーズ |
+| T-019 | 噂可視化マップ | 完了 | 村画面に噂強度の可視化UIを実装 |
 | T-020 | 立ち絵アニメ同期 | 将来 | 次フェーズ |
 
 ### 3.2 品質タスク
@@ -63,7 +64,7 @@
 |---|---|---|---|
 | Q-001 | テスト基盤導入 | 完了 | `tests/run_tests.gd` でヘッドレス実行可能 |
 | Q-002 | Unitテスト実装 (`UT-001`〜`UT-013`) | 完了 | 13件通過 |
-| Q-003 | Integrationテスト実装 (`IT-001`〜`IT-005`) | 完了 | 5件通過 |
+| Q-003 | Integrationテスト実装 (`IT-001`〜`IT-006`) | 完了 | 6件通過 |
 | Q-004 | テストレポート運用 | 完了 | `docs/test_reports/2026-02-08_*.md` を追加済み |
 | Q-005 | Formatter導入 (`gdformat`) | 完了 | `tools/quality.ps1` で運用中 |
 | Q-006 | Linter導入 (`gdlint`) | 完了 | `tools/quality.ps1` で運用中 |
@@ -85,17 +86,17 @@
 
 | 優先 | ID | タスク | 完了条件 |
 |---|---|---|---|
-| 1 | T-019 | 噂可視化マップ | 村状態変化を可視化 |
-| 2 | T-020 | 立ち絵アニメ同期 | 会話テンポに同期した演出追加 |
-| 3 | T-021 | セーブスロット複数化 | 複数進行データの保存/読込を切替可能にする |
+| 1 | T-020 | 立ち絵アニメ同期 | 会話テンポに同期した演出追加 |
+| 2 | T-021 | セーブスロット複数化 | 複数進行データの保存/読込を切替可能にする |
+| 3 | T-022 | バランスプリセット切替 | 調整セットを切替可能にする |
 
 ### 4.3 Later (余力)
 
 | ID | タスク |
 |---|---|
-| T-021 | セーブスロット複数化 |
-| T-022 | バランスプリセット切替 |
 | T-023 | 受け入れテストの実機長時間運用 |
+| T-024 | UI演出のアクセシビリティ改善 |
+| T-025 | 入力デバイス拡張 (ゲームパッド) |
 
 ## 5. マイルストーン再整理
 
@@ -109,5 +110,5 @@
 ## 6. 直近の実行順
 
 1. `T-018` の接続設計と失敗時フォールバック方針を定義する
-2. `T-019` の可視化仕様を策定し、UIプロトタイプを作成する
+2. `T-020` の演出設計と最小実装範囲を定義する
 3. Windowsエクスポートの定期スモーク手順をCI/運用へ組み込む

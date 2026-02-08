@@ -42,7 +42,7 @@
 |---|---|---|
 | `gdformat` / `gdlint` | 導入済み | `tools/quality.ps1` で実行 |
 | Unitテスト | 導入済み | `UT-001`〜`UT-013` を実装済み |
-| Integrationテスト | 導入済み | `IT-001`〜`IT-005` を実装済み |
+| Integrationテスト | 導入済み | `IT-001`〜`IT-006` を実装済み |
 | Acceptanceテスト | 導入済み | `AT-001`〜`AT-007` を実装済み |
 | テストレポート運用 | 導入済み | `docs/test_reports/2026-02-08_*.md` を記録 |
 | pre-commit | 導入済み | `.githooks/pre-commit` + `tools/pre_commit.ps1` |
@@ -95,6 +95,7 @@
 | IT-003 | 音声欠損会話 | テキストのみで継続 |
 | IT-004 | セーブ→再起動→ロード | 状態が一致 |
 | IT-005 | フィルタ不一致時の会話開始 | フォールバック会話へ切替 |
+| IT-006 | 噂可視化マップ更新 | 会話結果が村画面の噂強度へ反映される |
 
 ## 7. 受け入れテスト項目
 
@@ -127,12 +128,12 @@
 | T-004, T-006, T-011 | UT-006〜UT-009 |
 | T-010, T-011 | UT-010〜UT-012 |
 | T-003, T-005, T-009 | IT-001〜IT-003 |
-| T-012, T-013 | IT-004/IT-005 + Acceptance |
+| T-012, T-013, T-019 | IT-004/IT-005/IT-006 + Acceptance |
 
 ## 11. 最新実行結果 (2026-02-08)
 
 - `pwsh -File tools/quality.ps1 -Task check`: 通過
-- `pwsh -File tools/run_tests.ps1`: `26/26 pass`
+- `pwsh -File tools/run_tests.ps1`: `27/27 pass`
 - `godot_console --headless --verbose --path . -s tests/run_tests.gd --quit-after 240`: リーク警告なし
 - `pwsh -File tools/export_windows.ps1`: 成功 (`build/windows/OneWordVillage.exe`)
-- 残課題: 次フェーズ機能 (`T-018`〜`T-020`)
+- 残課題: 次フェーズ機能 (`T-018`, `T-020`)

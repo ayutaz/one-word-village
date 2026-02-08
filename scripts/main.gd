@@ -110,6 +110,7 @@ func _refresh_village() -> void:
 	village_screen.update_status(
 		state.day, state.village_tone, state.talks_today, state.get_talks_per_day()
 	)
+	village_screen.update_rumor_map(state.rumor)
 
 
 func _refresh_debug_overlay() -> void:

@@ -187,3 +187,33 @@ func test_it_005_filter_mismatch_uses_fallback_dialogue() -> void:
 	)
 	_free_main(main)
 	_cleanup_singletons()
+
+
+func test_it_006_rumor_map_reflects_state_changes() -> void:
+	var main: Node = _new_main()
+	assert_true(main != null, "IT-006 main scene should instantiate.")
+	if main == null:
+		_cleanup_singletons()
+		return
+
+	main._on_start_requested()
+	main._on_npc_selected("baker")
+	main._on_choice_selected("greet_soft")
+	main._on_choice_selected("ask_news")
+	main._on_choice_selected("compliment")
+
+	var rows: Node = main.get_node("Screens/VillageScreen/VBox/RumorMap/Margin/VBox/Rows")
+	var weather_row: Node = rows.get_node_or_null("Rumor_weather")
+	var town_row: Node = rows.get_node_or_null("Rumor_town")
+
+	assert_true(weather_row != null, "IT-006 weather rumor row should exist.")
+	assert_true(town_row != null, "IT-006 town rumor row should exist.")
+	if weather_row != null:
+		var weather_value_label: Label = weather_row.get_node("ValueLabel")
+		assert_eq("1", weather_value_label.text, "IT-006 weather rumor value should be 1.")
+	if town_row != null:
+		var town_value_label: Label = town_row.get_node("ValueLabel")
+		assert_eq("1", town_value_label.text, "IT-006 town rumor value should be 1.")
+
+	_free_main(main)
+	_cleanup_singletons()
