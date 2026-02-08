@@ -87,8 +87,8 @@
 
 ## 8. 実行順序 (ローカル/CI共通)
 
-1. `format check` (`SQ-001`)
-2. `lint` (`SQ-002`)
+1. `pwsh -File tools/quality.ps1 -Task format-check` (`SQ-001`)
+2. `pwsh -File tools/quality.ps1 -Task lint` (`SQ-002`)
 3. JSON validation (`SQ-004`)
 4. Unit test (`UT-001`〜`UT-012`)
 5. Integration test (`IT-001`〜`IT-004`)
@@ -116,4 +116,3 @@
 | T-010, T-011 | UT-010〜UT-012 |
 | T-003, T-005, T-009 | IT-001〜IT-003 |
 | T-012, T-013 | IT-004 + Acceptance |
-
