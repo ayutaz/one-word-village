@@ -1,0 +1,41 @@
+{
+  "id": "dlg_fixture_baker_001",
+  "npc_id": "baker",
+  "location": "square",
+  "topic": "fixture",
+  "turns": [
+    {
+      "player_line_id": "greet_soft",
+      "player_text": "こんにちは",
+      "npc_text": "やあ。",
+      "audio": "",
+      "effects": {
+        "relation": 1,
+        "mood": 1,
+        "village_tone": 1
+      }
+    },
+    {
+      "player_line_id": "ask_news",
+      "player_text": "元気？",
+      "npc_text": "元気だよ。",
+      "audio": "",
+      "effects": {
+        "relation": 1,
+        "mood": 1,
+        "village_tone": 0
+      }
+    },
+    {
+      "player_line_id": "compliment",
+      "player_text": "すごいね",
+      "npc_text": "ありがとう。",
+      "audio": "",
+      "effects": {
+        "relation": 1,
+        "mood": 0,
+        "village_tone": 1
+      }
+    }
+  ]
+}

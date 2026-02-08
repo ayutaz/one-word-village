@@ -1,0 +1,6 @@
+{
+  "id": "dlg_fixture_invalid_001",
+  "npc_id": "guard",
+  "location": "gate",
+  "topic": "invalid"
+}
