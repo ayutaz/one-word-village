@@ -168,3 +168,22 @@ func test_it_004_save_and_continue_restores_snapshot() -> void:
 	assert_true(bool(save_service.call("delete_snapshot")), "IT-004 cleanup should succeed.")
 	_free_main(main)
 	_cleanup_singletons()
+
+
+func test_it_005_filter_mismatch_uses_fallback_dialogue() -> void:
+	var main: Node = _new_main()
+	assert_true(main != null, "IT-005 main scene should instantiate.")
+	if main == null:
+		_cleanup_singletons()
+		return
+
+	main._on_start_requested()
+	main._on_npc_selected("baker", "gate", "festival")
+
+	assert_eq(
+		"fallback_default",
+		String(main.controller.current_dialogue.get("id", "")),
+		"IT-005 should use fallback when filter does not match."
+	)
+	_free_main(main)
+	_cleanup_singletons()

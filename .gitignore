@@ -2,3 +2,4 @@
 .godot/
 /android/
 test_godot.log
+/build/

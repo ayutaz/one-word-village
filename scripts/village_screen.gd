@@ -1,13 +1,15 @@
 class_name VillageScreen
 extends Control
 
-signal npc_selected(npc_id: String)
+signal npc_selected(npc_id: String, location: String, topic: String)
 signal save_requested
 signal title_requested
 
 @onready var day_label: Label = $VBox/Status/DayLabel
 @onready var tone_label: Label = $VBox/Status/ToneLabel
 @onready var talks_label: Label = $VBox/Status/TalksLabel
+@onready var location_filter: OptionButton = $VBox/Filters/LocationFilter
+@onready var topic_filter: OptionButton = $VBox/Filters/TopicFilter
 @onready var baker_button: Button = $VBox/NPCButtons/BakerButton
 @onready var guard_button: Button = $VBox/NPCButtons/GuardButton
 @onready var florist_button: Button = $VBox/NPCButtons/FloristButton
@@ -17,9 +19,11 @@ signal title_requested
 
 
 func _ready() -> void:
-	baker_button.pressed.connect(func() -> void: emit_signal("npc_selected", "baker"))
-	guard_button.pressed.connect(func() -> void: emit_signal("npc_selected", "guard"))
-	florist_button.pressed.connect(func() -> void: emit_signal("npc_selected", "florist"))
+	_setup_default_filters()
+
+	baker_button.pressed.connect(func() -> void: _emit_npc_selected("baker"))
+	guard_button.pressed.connect(func() -> void: _emit_npc_selected("guard"))
+	florist_button.pressed.connect(func() -> void: _emit_npc_selected("florist"))
 	save_button.pressed.connect(func() -> void: emit_signal("save_requested"))
 	title_button.pressed.connect(func() -> void: emit_signal("title_requested"))
 	clear_notice()
@@ -37,3 +41,47 @@ func set_notice(text: String) -> void:
 
 func clear_notice() -> void:
 	notice_label.text = ""
+
+
+func set_filter_options(locations: Array[String], topics: Array[String]) -> void:
+	_fill_filter(location_filter, "場所: すべて", locations)
+	_fill_filter(topic_filter, "話題: すべて", topics)
+
+
+func get_selected_location() -> String:
+	return _selected_value(location_filter)
+
+
+func get_selected_topic() -> String:
+	return _selected_value(topic_filter)
+
+
+func _emit_npc_selected(npc_id: String) -> void:
+	emit_signal("npc_selected", npc_id, get_selected_location(), get_selected_topic())
+
+
+func _setup_default_filters() -> void:
+	_fill_filter(location_filter, "場所: すべて", [])
+	_fill_filter(topic_filter, "話題: すべて", [])
+
+
+func _fill_filter(
+	filter_button: OptionButton, default_label: String, values: Array[String]
+) -> void:
+	filter_button.clear()
+	filter_button.add_item(default_label)
+	filter_button.set_item_metadata(0, "")
+
+	for value: String in values:
+		filter_button.add_item(value)
+		var index: int = filter_button.item_count - 1
+		filter_button.set_item_metadata(index, value)
+
+	filter_button.select(0)
+
+
+func _selected_value(filter_button: OptionButton) -> String:
+	var selected: int = filter_button.selected
+	if selected < 0:
+		return ""
+	return String(filter_button.get_item_metadata(selected))

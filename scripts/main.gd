@@ -28,6 +28,9 @@ func _ready() -> void:
 		return
 	controller.call("setup", repository, state)
 	repository.load_from_directory("res://data/dialogues")
+	village_screen.call(
+		"set_filter_options", repository.call("get_locations"), repository.call("get_topics")
+	)
 
 	_connect_signals()
 	_start_new_game()
@@ -140,11 +143,11 @@ func _on_back_to_title() -> void:
 	_show_screen("title")
 
 
-func _on_npc_selected(npc_id: String) -> void:
+func _on_npc_selected(npc_id: String, location: String = "", topic: String = "") -> void:
 	_awaiting_day_result = false
 	village_screen.call("clear_notice")
 	conversation_panel.call("set_audio_status", "音声: 再生待機")
-	controller.call("begin_conversation", npc_id)
+	controller.call("begin_conversation", npc_id, location, topic)
 	_show_screen("conversation")
 
 

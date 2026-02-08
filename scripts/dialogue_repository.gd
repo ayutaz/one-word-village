@@ -116,3 +116,28 @@ func get_dialogue(npc_id: String, location: String = "", topic: String = "") -> 
 		return fallback_dialogue.duplicate(true)
 
 	return candidates[0].duplicate(true)
+
+
+func get_locations() -> Array[String]:
+	return _collect_unique_values("location")
+
+
+func get_topics() -> Array[String]:
+	return _collect_unique_values("topic")
+
+
+func _collect_unique_values(key_name: String) -> Array[String]:
+	var unique_values: Dictionary = {}
+
+	for dialogue: Dictionary in dialogues:
+		var value: String = String(dialogue.get(key_name, "")).strip_edges()
+		if value == "":
+			continue
+		unique_values[value] = true
+
+	var results: Array[String] = []
+	for key_variant: Variant in unique_values.keys():
+		results.append(String(key_variant))
+
+	results.sort()
+	return results

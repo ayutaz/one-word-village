@@ -29,3 +29,14 @@ func test_ut_007_missing_required_keys_fallbacks() -> void:
 	assert_eq(
 		"fallback", String(dialogue.get("npc_id", "")), "UT-007 should use fallback dialogue."
 	)
+
+
+func test_ut_013_collects_filter_options() -> void:
+	var repository = _new_repository("res://data/dialogues")
+	var locations: Array[String] = repository.get_locations()
+	var topics: Array[String] = repository.get_topics()
+
+	assert_true(locations.has("square"), "UT-013 should include 'square' location.")
+	assert_true(locations.has("gate"), "UT-013 should include 'gate' location.")
+	assert_true(topics.has("weather"), "UT-013 should include 'weather' topic.")
+	assert_true(topics.has("festival"), "UT-013 should include 'festival' topic.")

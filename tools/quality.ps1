@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $false)]
-    [ValidateSet("format", "format-check", "lint", "check")]
+    [ValidateSet("format", "format-check", "lint", "validate-json", "check")]
     [string]$Task = "check"
 )
 
@@ -19,6 +19,24 @@ function Invoke-GdLint {
     uvx --from $GdToolkitSpec gdlint .
 }
 
+function Invoke-DialogueValidation {
+    if (Get-Command uv -ErrorAction SilentlyContinue) {
+        uv run --no-project python tools/validate_dialogues.py
+        if ($LASTEXITCODE -ne 0) {
+            throw "Dialogue JSON validation failed."
+        }
+        return
+    }
+    if (Get-Command python3 -ErrorAction SilentlyContinue) {
+        python3 tools/validate_dialogues.py
+        if ($LASTEXITCODE -ne 0) {
+            throw "Dialogue JSON validation failed."
+        }
+        return
+    }
+    throw "Python 3 interpreter not found. Install Python 3 to run JSON validation."
+}
+
 switch ($Task) {
     "format" {
         Invoke-GdFormat
@@ -32,7 +50,12 @@ switch ($Task) {
         Invoke-GdLint
         break
     }
+    "validate-json" {
+        Invoke-DialogueValidation
+        break
+    }
     "check" {
+        Invoke-DialogueValidation
         Invoke-GdFormatCheck
         Invoke-GdLint
         break
