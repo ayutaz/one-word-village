@@ -2,7 +2,7 @@
 
 - 実行日: 2026-02-08
 - 実行者: Codex
-- 対象コミット: `working-tree`
+- 対象コミット: `3017680`
 - 実行コマンド:
   - `pwsh -File tools/run_tests.ps1`
 
