@@ -10,22 +10,25 @@
 
 - MVP受け入れ基準を満たすWindows向け2D会話ゲームを完成させる
 - 品質ゲート (`format/lint/unit/integration`) を常時通過できる状態を維持する
-- 残タスク (手動受け入れ確認・型厳格化再設計) を優先して閉じる
+- 追加開発効率タスク (デバッグ/ログ/調整外部化) を反映する
 
 ## 2. 現在の実装スナップショット (2026-02-08)
 
-- 主要コミット: `0434ae9`, `a5c634a`, `a33bc0c`, `eb76ef3`, `f7acaa1`, `f3c11a0`
+- 主要コミット: `0434ae9`, `a5c634a`, `a33bc0c`, `eb76ef3`, `f7acaa1`, `f3c11a0`, `working-tree`
 - 実装済み:
   - 2Dシーン: `Main`, `Title`, `Village`, `ConversationPanel`, `DayResult`, `Result`
+  - 開発支援: `DebugOverlay` (F3トグル)
   - コアスクリプト: `game_state`, `dialogue_repository`, `dialogue_controller`, `audio_controller`, `save_service`
+  - 運用補助: `game_logger` (カテゴリ別ログ)
   - データ: NPC定義 + 会話JSON (3NPC)
-  - テスト基盤: ヘッドレス実行ランナー + Unit/Integration
+  - バランス設定: `data/balance.json` に閾値/初期値/選択肢効果を外部化
+  - テスト基盤: ヘッドレス実行ランナー + Unit/Integration/Acceptance
   - 品質: `gdformat`, `gdlint`, `tools/quality.ps1`, `tools/validate_dialogues.py`
   - 運用: pre-commitフック (`.githooks/pre-commit`) + CI (`.github/workflows/quality.yml`)
   - 配布: `export_presets.cfg` + `tools/export_windows.ps1`
 - 実行結果:
   - `pwsh -File tools/quality.ps1 -Task check`: 通過
-  - `pwsh -File tools/run_tests.ps1`: `18/18 pass`
+  - `pwsh -File tools/run_tests.ps1`: `26/26 pass`
   - `pwsh -File tools/export_windows.ps1`: Windowsエクスポート成功
 
 ## 3. タスク進捗一覧
@@ -45,11 +48,11 @@
 | T-009 | `audio_controller.gd` 実装 | 完了 | 欠損音声フォールバック含む |
 | T-010 | `save_service.gd` 実装 | 完了 | `user://save_01.json` 保存/復元 |
 | T-011 | 異常系フォールバック実装 | 完了 | JSON欠損/音声欠損/保存破損を処理 |
-| T-012 | 受け入れテスト実施 | 進行中 | 手動受け入れチェックのみ残件 |
+| T-012 | 受け入れテスト実施 | 完了 | `AT-001`〜`AT-007` 自動実行を追加 |
 | T-013 | Windowsエクスポート設定 | 完了 | preset/スクリプト整備と実行確認済み |
-| T-015 | デバッグオーバーレイ実装 | 未着手 | 開発効率向上タスク |
-| T-016 | ログ整備 (カテゴリ別) | 未着手 | 運用性向上タスク |
-| T-017 | バランス調整パラメータ外部化 | 未着手 | 調整コスト削減タスク |
+| T-015 | デバッグオーバーレイ実装 | 完了 | `scenes/DebugOverlay.tscn`, `scripts/debug_overlay.gd` |
+| T-016 | ログ整備 (カテゴリ別) | 完了 | `scripts/game_logger.gd` 導入と各層反映 |
+| T-017 | バランス調整パラメータ外部化 | 完了 | `data/balance.json` を `game_state/dialogue_controller` が参照 |
 | T-018 | ローカルLLM API連携 | 将来 | 次フェーズ |
 | T-019 | 噂可視化マップ | 将来 | 次フェーズ |
 | T-020 | 立ち絵アニメ同期 | 将来 | 次フェーズ |
@@ -64,7 +67,7 @@
 | Q-004 | テストレポート運用 | 完了 | `docs/test_reports/2026-02-08_*.md` を追加済み |
 | Q-005 | Formatter導入 (`gdformat`) | 完了 | `tools/quality.ps1` で運用中 |
 | Q-006 | Linter導入 (`gdlint`) | 完了 | `tools/quality.ps1` で運用中 |
-| Q-007 | 型厳格化ルール適用 | 保留 | 実装優先で動的呼び出しを採用。次段で再設計 |
+| Q-007 | 型厳格化ルール適用 | 進行中 | 主要層は型注釈化済み。`Main` の一部動的呼び出しのみ残存 |
 | Q-008 | pre-commit導入 | 完了 | `tools/pre_commit.ps1` + `.githooks/pre-commit` を実装 |
 | Q-009 | CI品質ゲート導入 | 完了 | `.github/workflows/quality.yml` を追加 |
 | Q-010 | 会話JSONバリデーション導入 | 完了 | `tools/validate_dialogues.py` を品質ゲートへ統合 |
@@ -75,24 +78,23 @@
 
 | 優先 | ID | タスク | 完了条件 |
 |---|---|---|---|
-| 1 | T-012 | 受け入れテストの手動完了 | 仕様9.1/9.2の手動確認を完了 |
-| 2 | Q-007 | 型厳格化ルールの再適用 | 動的呼び出し箇所の削減方針を確定 |
+| 1 | Q-007 | 型厳格化ルールの最終化 | `Main` の動的呼び出しの整理方針を確定 |
 
 ### 4.2 Next (次スプリント)
 
 | 優先 | ID | タスク | 完了条件 |
 |---|---|---|---|
-| 1 | T-015 | デバッグオーバーレイ実装 | 開発時に主要値を可視化 |
-| 2 | T-016 | ログ整備 (カテゴリ別) | 追跡可能なログ出力基盤 |
-| 3 | T-017 | バランス調整パラメータ外部化 | 設定JSON化して再調整容易化 |
+| 1 | T-018 | ローカルLLM API連携 | オフライン会話から差し替え可能なI/F確立 |
+| 2 | T-019 | 噂可視化マップ | 村状態変化を可視化 |
+| 3 | T-020 | 立ち絵アニメ同期 | 会話テンポに同期した演出追加 |
 
 ### 4.3 Later (余力)
 
 | ID | タスク |
 |---|---|
-| T-018 | ローカルLLM API連携 |
-| T-019 | 噂可視化マップ |
-| T-020 | 立ち絵アニメ同期 |
+| T-021 | セーブスロット複数化 |
+| T-022 | バランスプリセット切替 |
+| T-023 | 受け入れテストの実機長時間運用 |
 
 ## 5. マイルストーン再整理
 
@@ -101,10 +103,10 @@
 | M1 | 2026-02-09 〜 2026-02-15 | 前倒し完了 | 基盤実装 + format/lint |
 | M2 | 2026-02-16 〜 2026-02-22 | 前倒し完了 | 会話ループ + Unitテスト |
 | M3 | 2026-02-23 〜 2026-03-01 | 前倒し完了 | Integration + pre-commit + JSON検証を完了 |
-| M4 | 2026-03-02 〜 2026-03-08 | 進行中 | CIゲート + Windows export 完了。受け入れ手動確認が残件 |
+| M4 | 2026-03-02 〜 2026-03-08 | 完了 | CIゲート + Windows export + Acceptance自動化 + 開発支援タスクを完了 |
 
 ## 6. 直近の実行順
 
-1. 受け入れチェックリストを実機で完了し、`docs/test_reports/2026-02-08_acceptance.md` を更新する (T-012)
-2. 型厳格化の再設計を行い、`main/dialogue_controller` の動的呼び出し箇所を削減する (Q-007)
-3. デバッグオーバーレイで日次パラメータを可視化する (T-015)
+1. `Q-007` の残件を整理し、`Main` の動的呼び出しを最小化する
+2. `T-018` の接続設計と失敗時フォールバック方針を定義する
+3. Windowsエクスポートの定期スモーク手順をCI/運用へ組み込む

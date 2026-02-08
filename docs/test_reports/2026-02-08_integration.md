@@ -2,9 +2,9 @@
 
 - 実行日: 2026-02-08
 - 実行者: Codex
-- 対象コミット: `a5c634a`
+- 対象コミット: `working-tree`
 - 実行コマンド:
-  - `godot_console --headless --path . -s tests/run_tests.gd --quit-after 240`
+  - `pwsh -File tools/run_tests.ps1`
 
 ## 対象
 

@@ -1,6 +1,6 @@
 # ひとこと村 仕様書 (Godot 4.6 / Windows / 2D)
 
-- 版数: v0.3
+- 版数: v0.4
 - 作成日: 2026-02-08
 - 最終更新日: 2026-02-08
 - 対象エンジン: Godot 4.6
@@ -96,6 +96,9 @@
   - 任意NPC `relation >= 80`
 - 失敗条件:
   - Day 7終了時点でクリア条件未達
+
+備考:
+- 上記の初期値/閾値は `data/balance.json` で外部設定できる。
 
 ## 5. 画面仕様
 
@@ -208,6 +211,10 @@
   - 音声再生/停止/フォールバック
 - `scripts/save_service.gd`
   - JSON保存と復元
+- `scripts/debug_overlay.gd`
+  - 開発時パラメータ可視化 (F3で表示切替)
+- `scripts/game_logger.gd`
+  - カテゴリ別ログ出力 (`system/dialogue/audio/save/state/ui`)
 
 ### 7.2 2D固定ルール
 
@@ -312,11 +319,11 @@
 | 区分 | ID | 状態 | メモ |
 |---|---|---|---|
 | 機能 | FR-001〜FR-010 | 実装済み | 主要MVP機能は動作確認済み |
-| 非機能 | NFR-006, NFR-007 | 実装済み | Unit通過 + format/lint通過 |
-| 非機能 | NFR-009, NFR-010, NFR-011 | 実装済み | pre-commit/CI/JSON専用検証を実装済み |
+| 非機能 | NFR-006, NFR-007, NFR-009, NFR-010, NFR-011 | 実装済み | Unit/Integration/Acceptance + format/lint + pre-commit/CI/JSON検証 |
+| 非機能 | NFR-008 | 進行中 | 主要層は型注釈化済み、`Main` の一部動的呼び出しを段階的に整理中 |
 | テスト | UT-001〜UT-013 | 実装済み | `tests/unit` で13件通過 |
 | テスト | IT-001〜IT-005 | 実装済み | `tests/integration` で5件通過 |
-| 受け入れ | 9.1, 9.2 | 進行中 | 仕様ベースの手動確認を残す |
+| 受け入れ | 9.1, 9.2 | 実装済み | `tests/acceptance` で7件自動実行 |
 
 ## 11. 変更管理
 

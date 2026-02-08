@@ -42,7 +42,8 @@
 |---|---|---|
 | `gdformat` / `gdlint` | 導入済み | `tools/quality.ps1` で実行 |
 | Unitテスト | 導入済み | `UT-001`〜`UT-013` を実装済み |
-| Integrationテスト | 導入済み | `IT-001`〜`IT-004` + 拡張ITを実装済み |
+| Integrationテスト | 導入済み | `IT-001`〜`IT-005` を実装済み |
+| Acceptanceテスト | 導入済み | `AT-001`〜`AT-007` を実装済み |
 | テストレポート運用 | 導入済み | `docs/test_reports/2026-02-08_*.md` を記録 |
 | pre-commit | 導入済み | `.githooks/pre-commit` + `tools/pre_commit.ps1` |
 | CI品質ジョブ | 導入済み | `.github/workflows/quality.yml` |
@@ -103,8 +104,7 @@
 ## 8. 実行順序 (ローカル/CI共通)
 
 1. `pwsh -File tools/quality.ps1 -Task check` (`SQ-001`〜`SQ-004`)
-2. `pwsh -File tools/run_tests.ps1` (Unit + Integration)
-3. Acceptance test (必要時)
+2. `pwsh -File tools/run_tests.ps1` (Unit + Integration + Acceptance)
 
 ## 9. 運用ルール
 
@@ -132,6 +132,6 @@
 ## 11. 最新実行結果 (2026-02-08)
 
 - `pwsh -File tools/quality.ps1 -Task check`: 通過
-- `pwsh -File tools/run_tests.ps1`: `18/18 pass`
+- `pwsh -File tools/run_tests.ps1`: `26/26 pass`
 - `pwsh -File tools/export_windows.ps1`: 成功 (`build/windows/OneWordVillage.exe`)
-- 残課題: 手動受け入れ確認 (9.1/9.2), 型厳格化再設計 (Q-007)
+- 残課題: 型厳格化再設計 (Q-007)
